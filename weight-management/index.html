@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  Content Security Policy.
+  If your webhook is NOT on Zapier, Make, Pabbly or n8n cloud, add its origin to connect-src
+  (e.g. https://hooks.example.com), otherwise the browser will block the webhook request.
+  If you add Google Ads / Meta Pixel tags, add their domains to script-src, img-src and connect-src.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.vimeocdn.com; frame-src https://player.vimeo.com; connect-src 'self' https://vimeo.com https://script.google.com https://script.googleusercontent.com https://hooks.zapier.com https://*.make.com https://connect.pabbly.com https://*.app.n8n.cloud https://automation.quanutrition.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Personalised Weight Management | QUA Nutrition</title>
+<meta name="description" content="Science-backed weight management plans built around your metabolism, health reports, food preferences and lifestyle. Book a nutrition consultation.">
+<meta name="color-scheme" content="light only">
+<meta name="author" content="Ryan Fernando">
+<meta name="theme-color" content="#f47b20">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personalised Weight Management | QUA Nutrition">
+<meta property="og:description" content="A science-backed nutrition program built around your metabolism, health reports, food preferences and lifestyle.">
+<meta property="og:image" content="assets/img/qua-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/qua-logo.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-ryan.webp" imagesrcset="assets/img/hero-ryan-800.webp 800w, assets/img/hero-ryan.webp 1600w" imagesizes="(min-width:1200px) 150vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261216a">
+<script src="assets/js/app.js?v=20261217a" defer></script>
+</head>
+<body>
+<!-- Ad landing page: no menu on purpose, so visitors focus on booking. Replace every [bracketed] placeholder and the 0000000000 phone numbers. -->
+<a class="skip" href="#lead">Skip to booking form</a>
+
+<header id="siteHeader"><div class="wrap">
+<a class="logo" href="#top" aria-label="QUA Nutrition, back to top"><img src="assets/img/qua-logo.png" alt="QUA Nutrition – Signature Nutrition Clinics" width="131" height="44" fetchpriority="high"></a>
+<div class="hdr-actions">
+<a class="hdr-call" href="tel:+918042302939" aria-label="Call QUA Nutrition on 080 4230 2939"><span aria-hidden="true">📞</span> 080 4230 2939</a>
+<a class="btn" href="#lead">Book a consultation</a>
+</div>
+</div></header>
+<div id="headerSentinel" aria-hidden="true"></div>
+
+<main id="top">
+<!-- 1. Hero + lead form -->
+<section class="hero">
+<img class="hero-bg" src="assets/img/hero-ryan.webp" srcset="assets/img/hero-ryan-800.webp 800w, assets/img/hero-ryan.webp 1600w" sizes="(min-width:1200px) 150vw, 100vw" width="1600" height="676" alt="Ryan Fernando, nutritionist and founder of QUA Nutrition" fetchpriority="high" decoding="async">
+<img class="hero-badge" src="assets/img/badge-15-years.webp" width="360" height="359" alt="Celebrating 15 years of service" loading="lazy" decoding="async">
+<div class="wrap">
+<div class="hero-copy">
+<h1>Personalised weight management that <span class="o">works with your body</span></h1>
+<p>A science-backed nutrition program built around your metabolism, health reports, food preferences, lifestyle and weight goals.</p>
+<ul class="pts"><li>Plan based on your blood reports and health history</li><li>Practical Indian food options, not crash diets</li><li>Follow-ups with your nutritionist, online or at a clinic</li></ul>
+<a class="btn btn-shine" href="#lead">Book your nutrition consultation <span class="btn-arrow" aria-hidden="true">→</span></a>
+</div>
+
+<form id="lead" class="hero-form" novalidate autocomplete="on">
+<div id="formBody">
+<h2>Build your personalised plan</h2>
+
+<label for="name">Name</label>
+<input id="name" name="name" autocomplete="name" maxlength="60" required aria-describedby="err-name">
+<div class="err" id="err-name" data-for="name" aria-live="polite"></div>
+
+<label for="phone">Phone number</label>
+<input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" required aria-describedby="err-phone">
+<div class="err" id="err-phone" data-for="phone" aria-live="polite"></div>
+
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="100" required aria-describedby="err-email">
+<div class="err" id="err-email" data-for="email" aria-live="polite"></div>
+
+<label for="age">Age</label>
+<input id="age" name="age" type="number" inputmode="numeric" min="14" max="90" step="1" required aria-describedby="err-age">
+<div class="err" id="err-age" data-for="age" aria-live="polite"></div>
+
+<label for="goal">Primary goal</label>
+<select id="goal" name="goal" required aria-describedby="err-goal"><option value="">Select your goal</option><option>Sustainable weight loss</option><option>Healthy weight gain</option><option>Body recomposition</option><option>Post-pregnancy weight management</option><option>PCOS or thyroid weight concerns</option><option>Long-term weight maintenance</option></select>
+<div class="err" id="err-goal" data-for="goal" aria-live="polite"></div>
+
+<!-- Spam trap: hidden from people, bots fill it in. Do not remove. -->
+<div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+
+<button class="btn" type="submit" id="submitBtn"><span class="btn-label">Build your personalised plan</span><span class="spin" aria-hidden="true"></span></button>
+<p class="form-msg" id="formMsg" role="alert" hidden></p>
+<p class="fine">🔒 Your details stay private. A nutritionist will call you to confirm your slot.</p>
+</div>
+<div class="ok" id="ok" role="status" tabindex="-1" hidden><div class="tick" aria-hidden="true">✓</div><h3>Thank you, <span id="okName"></span>!</h3><p>Your request is in. Our nutritionist will call you shortly to schedule your consultation.</p></div>
+</form>
+</div></section>
+
+<!-- 2. Trust bar -->
+<div class="trust"><div class="wrap">
+<div><span class="t-ico" aria-hidden="true">🏆</span><b><span class="count" data-to="75000">75,000</span>+</b>transformations</div>
+<div><span class="t-ico" aria-hidden="true">📅</span><b><span class="count" data-to="15">15</span>+ years</b>of nutrition expertise</div>
+<div><span class="t-ico" aria-hidden="true">🏥</span><b>Clinics</b>across major Indian cities</div>
+<div><span class="t-ico" aria-hidden="true">💻</span><b>Online</b>consultations available</div>
+<div><span class="t-ico" aria-hidden="true">👩‍⚕️</span><b>Expert team</b>nutritionists at every level</div>
+</div></div>
+
+<!-- 2b. Client transformations -->
+<section class="results" aria-labelledby="results-title"><div class="wrap">
+<span class="eyebrow">Real client results</span>
+<h2 id="results-title">Transformations that speak for themselves</h2>
+<p class="mut center results-sub">Personalised plans, real people and results that last.</p>
+<div class="tf-grid" id="tfGrid">
+
+<article class="tf-card">
+<figure class="tf-media"><img src="assets/img/transformations/keerthi.webp" alt="Keerthi Mariappan before and after his weight loss" width="964" height="600" loading="lazy" decoding="async"><span class="tf-tag tf-before">Before</span><span class="tf-tag tf-after">After</span><span class="tf-badge">−42 kg</span></figure>
+<div class="tf-body"><h3>Keerthi Mariappan</h3>
+<p class="tf-stat"><span>127 kg</span><span class="tf-arrow" aria-label="to">→</span><span>85 kg</span></p>
+<p class="tf-note">Dropped 42 kg in total.</p></div>
+</article>
+
+<article class="tf-card">
+<figure class="tf-media"><img src="assets/img/transformations/komal.webp" alt="Komal before and after her weight loss" width="964" height="600" loading="lazy" decoding="async"><span class="tf-tag tf-before">Before</span><span class="tf-tag tf-after">After</span><span class="tf-badge">−18.1 kg</span></figure>
+<div class="tf-body"><h3>Komal</h3>
+<p class="tf-stat"><span>87.1 kg</span><span class="tf-arrow" aria-label="to">→</span><span>69 kg</span></p>
+<p class="tf-note">While managing hypothyroidism and postpartum recovery.</p>
+<ul class="tf-chips"><li>Hypothyroidism</li><li>Postpartum</li></ul></div>
+</article>
+
+<article class="tf-card">
+<figure class="tf-media"><img src="assets/img/transformations/vipul.webp" alt="Vipul before and after his weight loss" width="964" height="600" loading="lazy" decoding="async"><span class="tf-tag tf-before">Before</span><span class="tf-tag tf-after">After</span><span class="tf-badge">−30 kg</span></figure>
+<div class="tf-body"><h3>Vipul</h3>
+<p class="tf-stat"><span>98 kg</span><span class="tf-arrow" aria-label="to">→</span><span>68 kg</span></p>
+<p class="tf-note">Achieved 12.9% body fat with science-backed nutrition.</p>
+<ul class="tf-chips"><li>12.9% body fat</li></ul></div>
+</article>
+
+<article class="tf-card">
+<figure class="tf-media"><img src="assets/img/transformations/it-professional.webp" alt="IT professional with a sedentary lifestyle, before and after, face blurred for privacy" width="964" height="600" loading="lazy" decoding="async"><span class="tf-tag tf-before">Before</span><span class="tf-tag tf-after">After</span><span class="tf-badge">−10 kg</span></figure>
+<div class="tf-body"><h3>IT professional, sedentary lifestyle</h3>
+<p class="tf-stat"><span>10 kg lost</span><span class="tf-in">in 3 months</span></p>
+<p class="tf-note">14% fat loss with muscle gain. Lifestyle and eating habits changed completely.</p>
+<ul class="tf-chips"><li>HbA1c 6.3 → 5.1</li></ul></div>
+</article>
+
+<article class="tf-card">
+<figure class="tf-media"><img src="assets/img/transformations/working-mom.webp" alt="Working mom from the US before and after her weight loss" width="964" height="600" loading="lazy" decoding="async"><span class="tf-tag tf-before">Before</span><span class="tf-tag tf-after">After</span><span class="tf-badge">−12 kg</span></figure>
+<div class="tf-body"><h3>Working mom from the US</h3>
+<p class="tf-stat"><span>12 kg lost</span><span class="tf-in">in 6 months</span></p>
+<p class="tf-note">Full-body detox and improved skin health.</p>
+<ul class="tf-chips"><li>Skin health</li></ul></div>
+</article>
+
+<article class="tf-card">
+<figure class="tf-media"><img src="assets/img/transformations/mum-of-two.webp" alt="Mum of two toddlers before and after her weight loss, face blurred for privacy" width="964" height="600" loading="lazy" decoding="async"><span class="tf-tag tf-before">Before</span><span class="tf-tag tf-after">After</span><span class="tf-badge">−10 kg</span></figure>
+<div class="tf-body"><h3>Mum of 2 toddlers</h3>
+<p class="tf-stat"><span>10 kg lost</span><span class="tf-in">in 3 months</span></p>
+<p class="tf-note">12% fat loss in total.</p>
+<ul class="tf-chips"><li>TSH 8.5 → 1.7</li></ul></div>
+</article>
+
+</div>
+<div class="results-foot">
+<button class="btn tf-more" type="button" id="tfMore" aria-controls="tfGrid" hidden>See more transformations</button>
+<a class="btn" href="#lead">Start your transformation</a>
+<p class="fine">Individual results vary. Some faces are blurred for privacy.</p>
+</div>
+</div></section>
+
+<!-- 3. Problem + CTA -->
+<section><div class="wrap">
+<div class="split problem">
+<figure class="problem-photo"><img src="assets/img/diet-struggle-photo.webp" alt="A woman measuring her waist who has tried everything with no change, and a man tugging at his loose t-shirt who eats more but still is not gaining weight" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<div class="problem-copy">
+<h2 class="left">Tried Different Diets but Still Struggling to Manage Your Weight?</h2>
+<p class="mut">Weight management is not just about eating less or exercising more. Your nutrition, lifestyle, appetite and metabolic health all play a role.</p>
+<p class="pts-lead">Are you experiencing any of these challenges?</p>
+<ul class="pts"><li>Weight returning after initial weight loss.</li><li>Hunger, cravings, bloating and difficulty controlling portions.</li><li>Difficulty gaining weight despite eating adequately.</li><li>Difficulty losing weight despite consistent dietary efforts.</li><li>Persistent hunger, frequent cravings or low energy.</li><li>Struggling to maintain healthy eating habits during work, travel or busy schedules.</li><li>Weight changes associated with PCOS, thyroid disorders or diabetes.</li><li>Conflicting diet advice that makes it difficult to know what works.</li></ul>
+</div></div>
+<div class="cta problem-cta">
+<p class="problem-cta-title">Get a Personalised Nutrition Plan</p>
+<a class="btn btn-shine" href="#lead">Book your nutrition consultation today. <span class="btn-arrow" aria-hidden="true">→</span></a>
+</div>
+</div></section>
+
+<!-- Video testimonials (Vimeo). To change a video, edit its data-vimeo-id. -->
+<section class="vtest" aria-labelledby="vtest-title"><div class="wrap">
+<span class="eyebrow">Client video stories</span>
+<h2 id="vtest-title">Hear it from our clients</h2>
+<p class="mut center results-sub">Real people sharing their weight management journeys with QUA.</p>
+<div class="vt-carousel">
+<button class="vt-nav vt-prev" type="button" aria-label="Previous videos" aria-controls="vtTrack"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+<ul class="vt-track" id="vtTrack" tabindex="0" aria-label="Client video testimonials, scroll sideways for more">
+<li class="vt-card" data-vimeo-id="1254731368">
+<button class="vt-play" type="button" aria-label="Play client video testimonial 1">
+<img class="vt-poster" alt="" width="360" height="640" decoding="async" referrerpolicy="no-referrer" hidden>
+<span class="vt-big" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+<span class="vt-bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span class="vt-time">0:00</span><span class="vt-line"></span></span>
+</button>
+</li>
+<li class="vt-card" data-vimeo-id="1254731018">
+<button class="vt-play" type="button" aria-label="Play client video testimonial 2">
+<img class="vt-poster" alt="" width="360" height="640" decoding="async" referrerpolicy="no-referrer" hidden>
+<span class="vt-big" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+<span class="vt-bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span class="vt-time">0:00</span><span class="vt-line"></span></span>
+</button>
+</li>
+<li class="vt-card" data-vimeo-id="1254731019">
+<button class="vt-play" type="button" aria-label="Play client video testimonial 3">
+<img class="vt-poster" alt="" width="360" height="640" decoding="async" referrerpolicy="no-referrer" hidden>
+<span class="vt-big" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+<span class="vt-bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span class="vt-time">0:00</span><span class="vt-line"></span></span>
+</button>
+</li>
+<li class="vt-card" data-vimeo-id="1254731020">
+<button class="vt-play" type="button" aria-label="Play client video testimonial 4">
+<img class="vt-poster" alt="" width="360" height="640" decoding="async" referrerpolicy="no-referrer" hidden>
+<span class="vt-big" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+<span class="vt-bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span class="vt-time">0:00</span><span class="vt-line"></span></span>
+</button>
+</li>
+<li class="vt-card" data-vimeo-id="1254731021">
+<button class="vt-play" type="button" aria-label="Play client video testimonial 5">
+<img class="vt-poster" alt="" width="360" height="640" decoding="async" referrerpolicy="no-referrer" hidden>
+<span class="vt-big" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+<span class="vt-bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span class="vt-time">0:00</span><span class="vt-line"></span></span>
+</button>
+</li>
+<li class="vt-card" data-vimeo-id="1254731320">
+<button class="vt-play" type="button" aria-label="Play client video testimonial 6">
+<img class="vt-poster" alt="" width="360" height="640" decoding="async" referrerpolicy="no-referrer" hidden>
+<span class="vt-big" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+<span class="vt-bar" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span class="vt-time">0:00</span><span class="vt-line"></span></span>
+</button>
+</li>
+</ul>
+<span class="vt-count" id="vtCount" aria-live="polite">1 / 6</span>
+<button class="vt-nav vt-next" type="button" aria-label="Next videos" aria-controls="vtTrack"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+</div>
+<p class="fine center vt-fine">Results may vary for each individual based on consistency and lifestyle.</p>
+</div></section>
+
+<!-- Expert profile -->
+<section class="alt"><div class="wrap split expert">
+<figure class="expert-photo">
+<img src="assets/img/ryan-fernando.webp" alt="Ryan Fernando, founder of QUA Nutrition" width="720" height="1076" loading="lazy" decoding="async">
+<figcaption class="expert-badge"><b>Founder</b> · Since 2011</figcaption>
+</figure>
+<div>
+<h2 class="left">Meet your nutrition expert</h2>
+<h3 class="expert-name">Ryan Fernando</h3>
+<p class="expert-role">Founder, QUA Nutrition | Celebrity Nutritionist</p>
+<p>Ryan Fernando founded QUA Nutrition in 2011. He has over two decades of experience in nutrition and has worked across personalised nutrition, performance nutrition and sustainable health-focused programmes.</p>
+<p>His academic credentials include two master’s degrees.</p>
+<!-- As Featured In: add media outlet names here when confirmed, e.g.
+<div class="media"><b>As featured in</b><ul class="tags"><li>Outlet 1</li><li>Outlet 2</li></ul></div>
+-->
+</div></div></section>
+
+<!-- 4+5 merged: factors and what QUA checks, plus comparison -->
+<section><div class="wrap">
+<h2>Your weight is influenced by more than calories</h2>
+<p class="mut center">Here is what affects your weight, and what QUA checks for each.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Factors and what QUA checks"><table class="t-factors">
+<thead><tr><th scope="col">Factor</th><th scope="col">What QUA checks</th></tr></thead>
+<tbody>
+<tr><th scope="row">🔥 Metabolism</th><td>Body composition and metabolic rate</td></tr>
+<tr><th scope="row">🧬 Hormones</th><td>Blood test reports (thyroid, insulin, PCOS markers)</td></tr>
+<tr><th scope="row">🌿 Nutrition</th><td>Nutritional needs and deficiencies</td></tr>
+<tr><th scope="row">🩺 Health conditions</th><td>Medical reports and history</td></tr>
+<tr><th scope="row">😴 Sleep and stress</th><td>Sleep pattern and stress levels</td></tr>
+<tr><th scope="row">🍽️ Food preferences</th><td>Cultural food choices and eating habits</td></tr>
+<tr><th scope="row">🏃 Lifestyle</th><td>Daily habits and activity levels</td></tr>
+<tr><th scope="row">✈️ Work and travel</th><td>Work schedule and travel routine</td></tr>
+<tr><th scope="row">🎯 Goals</th><td>Past diet attempts, short- and long-term goals</td></tr>
+</tbody></table></div>
+<h2 class="gap-top">QUA plan vs generic diet plan</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="QUA plan compared with a generic diet plan"><table class="t-compare">
+<thead><tr><th scope="col"><span class="sr">Aspect</span></th><th scope="col">QUA plan</th><th scope="col">Generic diet plan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Built from</th><td class="good" data-label="QUA plan">Your reports, body and routine</td><td class="bad" data-label="Generic diet plan">One chart for everyone</td></tr>
+<tr><th scope="row">Food</th><td class="good" data-label="QUA plan">Practical Indian food you already eat</td><td class="bad" data-label="Generic diet plan">Fixed lists that are hard to follow</td></tr>
+<tr><th scope="row">Support</th><td class="good" data-label="QUA plan">Regular follow-ups and plan changes</td><td class="bad" data-label="Generic diet plan">One-time chart, no review</td></tr>
+<tr><th scope="row">Real life</th><td class="good" data-label="QUA plan">Travel, restaurant and social guidance</td><td class="bad" data-label="Generic diet plan">Not covered</td></tr>
+<tr><th scope="row">Result</th><td class="good" data-label="QUA plan">Sustainable, easy to maintain</td><td class="bad" data-label="Generic diet plan">Quick loss, weight returns</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- 6. More than a diet chart: 4 cards -->
+<section class="alt"><div class="wrap">
+<h2>More than a diet chart</h2>
+<div class="grid">
+<div class="card"><span class="ico" aria-hidden="true">🔍</span><h3>1. Assess</h3><ul><li>Detailed nutrition assessment</li><li>Recommendations based on your health reports</li></ul></div>
+<div class="card"><span class="ico" aria-hidden="true">🥗</span><h3>2. Plan</h3><ul><li>Personalised meal strategy</li><li>Practical Indian food options</li><li>Portion and meal-timing guidance</li></ul></div>
+<div class="card"><span class="ico" aria-hidden="true">📈</span><h3>3. Track</h3><ul><li>Regular follow-up consultations</li><li>Progress monitoring</li><li>Plan modifications</li></ul></div>
+<div class="card"><span class="ico" aria-hidden="true">🤝</span><h3>4. Support</h3><ul><li>Ongoing nutritionist support</li><li>Guidance for travel, restaurants and social occasions</li></ul></div>
+</div></div></section>
+
+<!-- 7. Journey + CTA -->
+<section><div class="wrap">
+<h2>Your weight management journey</h2>
+<ol class="steps"><li>Initial assessment</li><li>Personalised planning</li><li>Implementation</li><li>Regular review</li><li>Plan optimisation</li><li>Maintenance</li></ol>
+<div class="cta"><a class="btn" href="#lead">Start my journey</a></div>
+</div></section>
+
+<!-- 8. Expertise + CTA -->
+<section class="alt"><div class="wrap">
+<h2>Nutrition expertise that goes beyond diet charts</h2>
+<div class="grid grid-sm center">
+<div class="card"><span class="ico" aria-hidden="true">🏅</span>Elite athletes</div><div class="card"><span class="ico" aria-hidden="true">⭐</span>Celebrities</div><div class="card"><span class="ico" aria-hidden="true">💼</span>Business leaders</div><div class="card"><span class="ico" aria-hidden="true">👥</span>Corporate professionals</div><div class="card"><span class="ico" aria-hidden="true">❤️‍🩹</span>Clinical nutrition needs</div>
+</div>
+<div class="cta"><a class="btn" href="#lead">Talk to a nutritionist</a></div>
+</div></section>
+
+<!-- 9. Testimonials -->
+<section><div class="wrap">
+<h2>Real people. Real results.</h2>
+<p class="mut center">What our clients say in their Google reviews</p>
+<div class="grid reviews">
+<figure class="card review">
+<figcaption class="rv-head"><span class="avatar av-green" aria-hidden="true">S</span><span><cite>Samriti Sangar</cite><span class="rv-src">Google review</span></span></figcaption>
+<div class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+<blockquote><p>I highly recommend QUA, especially Madhu, who has been a game-changer for me. She’s incredibly helpful, patient, and knowledgeable. Instead of prescribing a restrictive diet, she took the time to teach me how to eat balanced and nourishing meals. This transformation has completely changed my relationship with food, and I’ve never felt better! I wholeheartedly recommend Madhu to anyone seeking sustainable and healthy habits. She’s also helped my mom manage her diabetes. She created a diet plan that significantly improved her blood sugar levels. We’re incredibly grateful for Madhu’s expertise and would highly recommend her to anyone looking to make positive changes in their lives.</p></blockquote>
+</figure>
+<figure class="card review">
+<figcaption class="rv-head"><span class="avatar av-purple" aria-hidden="true">S</span><span><cite>Sentha Marai</cite><span class="rv-src">Google review</span></span></figcaption>
+<div class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+<blockquote><p>A heartfelt thank you to my nutrition coach Madhumalar and her junior Akshara for their excellent support throughout my 100-day journey. With their customized diet plan and regular follow-ups, I was able to reduce nearly 10 kg in a healthy way. Their guidance, motivation, and care have been truly outstanding. Highly recommended!</p></blockquote>
+</figure>
+<figure class="card review">
+<figcaption class="rv-head"><span class="avatar av-orange" aria-hidden="true">C</span><span><cite>Charu Mathi</cite><span class="rv-src">Google review</span></span></figcaption>
+<div class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+<blockquote><p>I consulted Nutritionist Madhu a year ago, and I had such a good experience that I’m back again! She’s very friendly, patient and always makes sure you feel comfortable throughout the process. I really loved the way she guided me last time, and that’s one of the reasons I chose to come back to her.</p><p>Happy to start again</p></blockquote>
+</figure>
+</div></div></section>
+
+<!-- 10. Suitable for -->
+<section class="alt"><div class="wrap">
+<h2>Suitable for people looking for</h2>
+<ul class="tags tags-center">
+<li>🎯 Sustainable weight loss</li><li>💪 Healthy weight gain</li><li>⚖️ Body recomposition</li><li>🤱 Post-pregnancy weight management</li><li>💼 Corporate lifestyle nutrition</li><li>🧬 PCOS or thyroid concerns</li><li>🍎 Better eating habits</li><li>📅 Long-term maintenance</li><li>✈️ Support during frequent travel</li>
+</ul></div></section>
+
+<!-- 11. Online / clinic: cities, how it works, timings -->
+<section><div class="wrap">
+<h2>Consult online or visit a clinic</h2>
+<div class="grid grid-lg">
+<div class="card"><h3>💻 Online consultation</h3><p class="mut">Expert guidance from the comfort of your home, from anywhere in India.</p>
+<ol class="mini"><li>Book your slot</li><li>Share your health reports</li><li>Join a video call with your nutritionist</li><li>Get your plan and follow-ups</li></ol>
+<a class="btn" href="#lead">Book online</a></div>
+<div class="card"><h3>🏥 Clinic consultation</h3><p class="mut">Visit our clinics in:</p>
+<ul class="tags"><li>Mumbai</li><li>Delhi NCR</li><li>Bengaluru</li><li>Hyderabad</li><li>Chennai</li><li>Pune</li><li>Kolkata</li><li>Ahmedabad</li><li>Chandigarh</li></ul>
+<a class="btn" href="#lead">Find a clinic</a></div>
+<div class="card"><h3>🕘 Consultation timings</h3>
+<ul><li>Monday to Saturday: 9:00 am to 7:00 pm</li><li>Sunday: by appointment</li><li>Evening and weekend slots for working professionals</li></ul></div>
+</div></div></section>
+
+<!-- 12. FAQ + final CTA -->
+<section class="alt"><div class="wrap split split-top">
+<div>
+<h2 class="left">Frequently asked questions</h2>
+<details><summary>Who can benefit from a weight management program?</summary><p>Anyone aiming for weight loss, healthy weight gain, body recomposition, post-pregnancy recovery or long-term maintenance, including people with PCOS, thyroid issues or diabetes.</p></details>
+<details><summary>How is the program personalised?</summary><p>Your plan is built from your health reports, medical history, food preferences, routine and goals, then adjusted at every follow-up.</p></details>
+<details><summary>Can I consult online?</summary><p>Yes. Book a video consultation from anywhere, or visit a clinic in a major Indian city.</p></details>
+<details><summary>What happens after I submit the form?</summary><p>A nutritionist calls you to understand your goal and schedule your consultation within our working hours.</p></details>
+</div>
+<div class="final">
+<h2 class="left">Start your personalised weight management journey</h2>
+<p>Take the first step towards a healthier, happier you.</p>
+<a class="btn btn-shine" href="#lead">Book your nutrition consultation <span class="btn-arrow" aria-hidden="true">→</span></a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p><b>QUA NUTRITION</b></p><p>© <span id="year">2026</span> QUA Nutrition. Results vary by individual. Not a substitute for medical advice.</p></div></footer>
+
+<!-- Floating call + WhatsApp buttons (bottom-right) -->
+<a class="wa-float call-float" href="tel:+918042302939" aria-label="Call QUA Nutrition on 080 4230 2939">
+<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+<span class="wa-tip">080 4230 2939</span>
+</a>
+<a class="wa-float" href="https://wa.me/917353235500?text=Hi%20QUA%2C%20I%27d%20like%20to%20book%20a%20consultation" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+<span class="wa-tip">Chat with us</span>
+</a>
+
+<!-- Fixed mobile contact bar -->
+<nav class="sticky" aria-label="Contact us">
+<a class="btn dk" href="tel:+918042302939" aria-label="Call QUA Nutrition on 080 4230 2939">📞 Call</a>
+<a class="btn wa" href="https://wa.me/917353235500?text=Hi%20QUA%2C%20I%27d%20like%20to%20book%20a%20consultation" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+<a class="btn" href="#lead">Book</a>
+</nav>
+</body>
+</html>

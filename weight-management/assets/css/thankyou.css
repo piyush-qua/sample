@@ -1,0 +1,63 @@
+/* QUA Nutrition – thank-you page (phone first; desktop from 700px) */
+:root{--o:#f47b20;--o-soft:#fde6d3;--green:#1f9d55;--tx:#2b1408;--mut:#6f5a4e;--ln:#fbe3cf;color-scheme:light only}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:var(--tx);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+.i-phone{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-bottom:1px solid #f3e6da}
+.logo{display:inline-flex;border-radius:6px}
+.logo img{display:block;width:auto;height:38px;margin-left:-14px}
+.call-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--o-soft);color:var(--tx);font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.call-pill .i-phone{color:var(--o)}
+
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:28px 17px 40px;text-align:center;background:linear-gradient(180deg,#ffecdc 0%,#fff6ec 100%)}
+.tick{width:62px;height:62px;border:7px solid #d8f1e2;border-radius:50%;background:var(--green);background-clip:padding-box;display:grid;place-items:center;animation:pop .5s cubic-bezier(.22,.61,.36,1) both}
+.tick svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.status{margin-top:15px;padding:3px 14px;border:1px solid #f8dcc5;border-radius:99px;background:#fff;color:#b4531a;font-size:.8rem;font-weight:700}
+h1{margin-top:16px;max-width:690px;font-size:clamp(1.55rem,7.6vw,2.2rem);font-weight:800;line-height:1.24;letter-spacing:-.02em}
+.lead{margin-top:12px;max-width:600px;color:var(--mut);line-height:1.5}
+
+.note{display:flex;align-items:flex-start;gap:13px;width:100%;max-width:686px;margin-top:24px;padding:16px;border:1px solid var(--ln);border-radius:14px;background:#fff;text-align:left}
+.note-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--o-soft);color:var(--o);font-size:15px}
+.note h2{font-size:1rem;font-weight:700;line-height:1.4}
+.note p{margin-top:3px;color:var(--mut);font-size:.875rem;line-height:1.45}
+
+.actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:99px;color:#fff;font-size:1.02rem;font-weight:700;text-decoration:none;transition:background-color .2s,transform .2s}
+.btn.wa{background:var(--green)}
+.btn.call{background:var(--o)}
+.btn:active{transform:scale(.98)}
+.wa-ico{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#fff;color:var(--green)}
+.wa-ico svg{width:15px;height:15px}
+
+footer{padding:22px 24px calc(22px + env(safe-area-inset-bottom,0px));color:#857468;font-size:.8rem;text-align:center}
+
+@media (hover:hover){
+  .call-pill:hover{background:#fbd8bb}
+  .btn.wa:hover{background:#198549}
+  .btn.call:hover{background:#d9650f}
+}
+@media (min-width:700px){
+  header{padding:14px 42px}
+  .logo img{height:46px;margin-left:-17px}
+  .call-pill{min-height:44px;padding:0 24px;gap:10px;font-size:1rem}
+  main{padding:42px 24px 60px}
+  .tick{width:82px;height:82px;border-width:10px}
+  .tick svg{width:32px;height:32px}
+  .status{margin-top:18px;padding:5px 17px;font-size:.88rem}
+  h1{margin-top:20px;font-size:3.1rem;line-height:1.14}
+  .lead{margin-top:18px;font-size:1.18rem;line-height:1.55}
+  .note{margin-top:30px;padding:22px 24px;gap:17px;border-radius:18px}
+  .note-ico{width:46px;height:46px;border-radius:12px;font-size:18px}
+  .note h2{font-size:1.15rem}
+  .note p{font-size:.98rem;line-height:1.55}
+  .actions{flex-direction:row;justify-content:center;width:auto;max-width:none;gap:17px;margin-top:32px}
+  .btn{min-height:60px;font-size:1.1rem}
+  footer{padding:26px 24px;font-size:.9rem}
+}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tick{animation:none}.btn,.call-pill{transition:none}}
